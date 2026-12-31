@@ -1,0 +1,147 @@
+ms-trade-backend/
+├── src/
+│   ├── config/
+│   │   └── db.js
+│   ├── controllers/
+│   ├── middleware/
+│   ├── routes/
+│   ├── services/
+│   ├── validators/
+│   ├── jobs/
+│   └── server.js
+├── database/
+│   └── migrations/
+├── tests/
+├── .env
+├── .env.example
+├── .gitignore
+└── package.json
+
+require("dotenv").config();
+
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+
+const app = express();
+
+app.disable("x-powered-by");
+app.use(helmet());
+
+app.use(cors({
+  origin: process.env.FRONTEND_URL
+    ? process.env.FRONTEND_URL.split(",")
+    : [],
+  methods: ["GET", "POST", "PATCH", "PUT", "DELETE"],
+  allowedHeaders: ["Content-Type", "Authorization"]
+}));
+
+app.use(express.json({ limit: "100kb" }));
+
+// API routes
+app.use("/api/auth", require("./routes/authRoutes"));
+app.use("/api/wallets", require("./routes/walletRoutes"));
+app.use("/api/transactions", require("./routes/transactionRoutes"));
+app.use("/api/data", require("./routes/dataRoutes"));
+app.use("/api/airtime", require("./routes/airtimeRoutes"));
+app.use("/api/gift-cards", require("./routes/giftCardRoutes"));
+app.use("/api/crypto", require("./routes/cryptoRoutes"));
+app.use("/api/admin", require("./routes/adminRoutes"));
+app.use("/api/payments", require("./routes/paymentRoutes"));
+app.use("/api/notifications", require("./routes/notificationRoutes"));
+app.use("/api/support", require("./routes/supportRoutes"));
+
+// Health check
+app.get("/health", (req, res) => {
+  res.json({
+    service: "MS TRADE API",
+    status: "running"
+  });
+});
+
+// Unknown endpoint
+app.use((req, res) => {
+  res.status(404).json({
+    message: "API endpoint not found"
+  });
+});
+
+// Central error handler
+app.use((err, req, res, next) => {
+  console.error("API error:", err.message);
+
+  res.status(err.status || 500).json({
+    message: err.status
+      ? err.message
+      : "An unexpected server error occurred"
+  });
+});
+
+const PORT = process.env.PORT || 5000;
+
+app.listen(PORT, () => {
+  console.log(`MS TRADE API running on port ${PORT}`);
+});
+
+NODE_ENV=development
+PORT=5000
+FRONTEND_URL=http://localhost:3000
+
+DATABASE_URL=postgresql://USER:PASSWORD@localhost:5432/ms_trade
+
+JWT_SECRET=replace_with_a_secure_random_secret
+JWT_EXPIRES_IN=1h
+
+node_modules/
+.env
+.env.*
+!.env.example
+coverage/
+logs/
+
+const pool = require("./db");
+
+async function checkDatabase() {
+  const result = await pool.query(
+    "SELECT NOW() AS database_time"
+  );
+
+  return result.rows[0];
+}
+
+module.exports = checkDatabase;
+
+const checkDatabase = require("./config/checkDatabase");
+
+async function startServer() {
+  try {
+    await checkDatabase();
+
+    app.listen(PORT, () => {
+      console.log(`MS TRADE API running on port ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Database connection failed:", error.message);
+    process.exit(1);
+  }
+}
+
+startServer();
+npm install --save-dev jest supertest
+const request = require("supertest");
+const app = require("../src/app");
+
+describe("MS TRADE API", () => {
+  test("health endpoint responds successfully", async () => {
+    const response = await request(app).get("/health");
+
+    expect(response.statusCode).toBe(200);
+    expect(response.body.status).toBe("running");
+  });
+
+  test("unknown routes return 404", async () => {
+    const response = await request(app).get("/unknown");
+
+    expect(response.statusCode).toBe(404);
+  });
+});

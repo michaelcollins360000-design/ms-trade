@@ -1,0 +1,3 @@
+import loginRoutes from "./routes/login";
+
+app.use("/api/auth", loginRoutes);

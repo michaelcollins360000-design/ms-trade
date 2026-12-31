@@ -1,0 +1,7 @@
+npm init -y
+
+npm install express dotenv cors helmet
+npm install pg
+npm install --save-dev nodemon
+
+CREATE DATABASE ms_trade;

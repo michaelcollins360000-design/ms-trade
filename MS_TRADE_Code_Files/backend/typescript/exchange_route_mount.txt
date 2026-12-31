@@ -1,0 +1,3 @@
+import exchangeRoutes from "./routes/exchange";
+
+app.use("/api/exchange", exchangeRoutes);

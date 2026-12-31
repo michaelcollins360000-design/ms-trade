@@ -1,0 +1,595 @@
+npm create vite@latest ms-trade-website -- --template react
+cd ms-trade-website
+npm install
+npm install lucide-react
+npm run dev
+ms-trade-website/
+├── src/
+│   ├── components/
+│   │   ├── Sidebar.jsx
+│   │   ├── Header.jsx
+│   │   └── StatCard.jsx
+│   ├── pages/
+│   │   ├── Dashboard.jsx
+│   │   ├── Wallets.jsx
+│   │   ├── DataAirtime.jsx
+│   │   ├── GiftCards.jsx
+│   │   ├── Crypto.jsx
+│   │   ├── Transactions.jsx
+│   │   └── Support.jsx
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── style.css
+└── package.json
+
+import { useState } from "react";
+import {
+  LayoutDashboard, Wallet, Smartphone,
+  Gift, Bitcoin, ArrowLeftRight, Headphones,
+  Bell, Menu, Search, Plus, ArrowUpRight,
+  ArrowDownLeft, Eye, EyeOff
+} from "lucide-react";
+import "./style.css";
+
+const navigation = [
+  { name: "Dashboard", icon: LayoutDashboard },
+  { name: "My Wallets", icon: Wallet },
+  { name: "Data & Airtime", icon: Smartphone },
+  { name: "Gift Cards", icon: Gift },
+  { name: "Crypto", icon: Bitcoin },
+  { name: "Transactions", icon: ArrowLeftRight },
+  { name: "Support", icon: Headphones }
+];
+
+function App() {
+  const [active, setActive] = useState("Dashboard");
+  const [showBalance, setShowBalance] = useState(true);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <div className="app">
+      <aside className={`sidebar ${menuOpen ? "open" : ""}`}>
+        <div className="brand">
+          <div className="brand-icon">MS</div>
+          <div>
+            <h2>MS TRADE</h2>
+            <small>Digital Finance</small>
+          </div>
+        </div>
+
+        <p className="nav-label">MENU</p>
+
+        {navigation.map(({ name, icon: Icon }) => (
+          <button
+            key={name}
+            className={`nav-item ${active === name ? "active" : ""}`}
+            onClick={() => {
+              setActive(name);
+              setMenuOpen(false);
+            }}
+          >
+            <Icon size={19} />
+            <span>{name}</span>
+          </button>
+        ))}
+
+        <div className="sidebar-bottom">
+          <div className="help-card">
+            <Headphones size={22} />
+            <strong>Need assistance?</strong>
+            <small>Our support team is here to help.</small>
+            <button onClick={() => setActive("Support")}>
+              Contact support
+            </button>
+          </div>
+          <p className="copyright">© 2026 MS TRADE</p>
+        </div>
+      </aside>
+
+      <main className="main">
+        <header className="header">
+          <div className="header-left">
+            <button
+              className="icon-button mobile-menu"
+              onClick={() => setMenuOpen(!menuOpen)}
+            >
+              <Menu size={22} />
+            </button>
+            <div>
+              <h2>{active}</h2>
+              <p>Welcome to your MS TRADE account.</p>
+            </div>
+          </div>
+
+          <div className="header-actions">
+            <button className="icon-button">
+              <Search size={20} />
+            </button>
+            <button className="icon-button">
+              <Bell size={20} />
+            </button>
+            <div className="avatar">MS</div>
+          </div>
+        </header>
+
+        {active === "Dashboard" ? (
+          <section className="content">
+            <div className="welcome">
+              <div>
+                <span className="eyebrow">YOUR FINANCIAL OVERVIEW</span>
+                <h1>Manage your money<br />with confidence.</h1>
+                <p>Access your digital financial services in one place.</p>
+              </div>
+              <div className="welcome-symbol">MS</div>
+            </div>
+
+            <div className="balance-grid">
+              <div className="balance-card primary">
+                <div className="balance-heading">
+                  <span>Total NGN Wallet</span>
+                  <button onClick={() => setShowBalance(!showBalance)}>
+                    {showBalance ? <Eye size={18} /> : <EyeOff size={18} />}
+                  </button>
+                </div>
+                <h1>{showBalance ? "₦0.00" : "••••••••"}</h1>
+                <span className="balance-note">Nigerian Naira balance</span>
+                <div className="balance-actions">
+                  <button><Plus size={17} /> Deposit</button>
+                  <button><ArrowUpRight size={17} /> Withdraw</button>
+                </div>
+              </div>
+
+              <div className="balance-card secondary">
+                <div className="balance-heading">
+                  <span>USD Wallet</span>
+                  <Wallet size={19} />
+                </div>
+                <h1>{showBalance ? "$0.00" : "••••••"}</h1>
+                <span className="balance-note">United States Dollar</span>
+                <div className="balance-actions">
+                  <button><Plus size={17} /> Add funds</button>
+                  <button><ArrowLeftRight size={17} /> Exchange</button>
+                </div>
+              </div>
+            </div>
+
+            <div className="section-heading">
+              <div>
+                <h2>Our Services</h2>
+                <p>Choose a service to get started.</p>
+              </div>
+            </div>
+
+            <div className="services-grid">
+              {[
+                ["Data & Airtime", Smartphone, "Buy mobile bundles and airtime"],
+                ["Gift Cards", Gift, "Trade supported gift cards"],
+                ["Crypto", Bitcoin, "View supported crypto services"],
+                ["Dollar Exchange", ArrowLeftRight, "Explore NGN and USD exchange"]
+              ].map(([name, Icon, description]) => (
+                <button
+                  className="service-card"
+                  key={name}
+                  onClick={() => setActive(
+                    name === "Dollar Exchange" ? "My Wallets" : name
+                  )}
+                >
+                  <div className="service-icon"><Icon size={23} /></div>
+                  <strong>{name}</strong>
+                  <small>{description}</small>
+                  <span className="service-arrow">↗</span>
+                </button>
+              ))}
+            </div>
+
+            <div className="section-heading transaction-heading">
+              <div>
+                <h2>Recent Transactions</h2>
+                <p>Your latest account activity.</p>
+              </div>
+              <button
+                className="text-button"
+                onClick={() => setActive("Transactions")}
+              >
+                View all
+              </button>
+            </div>
+
+            <div className="empty-state">
+              <ArrowLeftRight size={25} />
+              <strong>No transactions yet</strong>
+              <p>Your transactions will appear here.</p>
+            </div>
+          </section>
+        ) : (
+          <section className="content">
+            <div className="page-placeholder">
+              <div className="service-icon"><Wallet size={28} /></div>
+              <h2>{active}</h2>
+              <p>This section is ready for its dedicated page and API integration.</p>
+              <button onClick={() => setActive("Dashboard")}>
+                Back to dashboard
+              </button>
+            </div>
+          </section>
+        )}
+      </main>
+    </div>
+  );
+}
+
+export default App;
+
+@import url('…');
+
+:root {
+  font-family: Inter, Arial, sans-serif;
+  color: #172b4d;
+  background: #f5f8fd;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+button { font: inherit; cursor: pointer; }
+
+.app { min-height: 100vh; }
+
+.sidebar {
+  width: 250px;
+  background: white;
+  position: fixed;
+  inset: 0 auto 0 0;
+  padding: 28px 18px;
+  border-right: 1px solid #e9eff7;
+  display: flex;
+  flex-direction: column;
+  z-index: 10;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 0 8px 35px;
+}
+
+.brand-icon {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: #1675e8;
+  color: white;
+  font-weight: 800;
+}
+
+.brand h2 { font-size: 17px; margin: 0; }
+.brand small { color: #8b9bb0; font-size: 11px; }
+
+.nav-label {
+  font-size: 10px;
+  color: #9baabe;
+  font-weight: 700;
+  letter-spacing: 1px;
+  padding: 0 10px;
+  margin-bottom: 13px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border: 0;
+  background: transparent;
+  color: #718198;
+  padding: 13px 12px;
+  border-radius: 9px;
+  text-align: left;
+  margin-bottom: 5px;
+  font-size: 13px;
+}
+
+.nav-item.active {
+  color: #1675e8;
+  background: #eaf3ff;
+  font-weight: 700;
+}
+
+.sidebar-bottom { margin-top: auto; }
+
+.help-card {
+  background: #f0f6ff;
+  padding: 16px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  color: #176bd0;
+}
+
+.help-card strong { font-size: 12px; }
+.help-card small { font-size: 11px; color: #718198; }
+
+.help-card button, .page-placeholder button {
+  border: 0;
+  background: #1675e8;
+  color: white;
+  padding: 10px;
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.copyright {
+  color: #a2afbf;
+  text-align: center;
+  font-size: 10px;
+  margin-top: 20px;
+}
+
+.main { margin-left: 250px; }
+
+.header {
+  min-height: 85px;
+  padding: 18px 35px;
+  background: white;
+  border-bottom: 1px solid #e9eff7;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 { margin: 0 0 5px; font-size: 18px; }
+.header p { margin: 0; color: #8b9bb0; font-size: 11px; }
+
+.header-left, .header-actions {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.icon-button {
+  border: 0;
+  background: #f4f7fb;
+  color: #53657d;
+  border-radius: 9px;
+  padding: 10px;
+  display: grid;
+  place-items: center;
+}
+
+.avatar {
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: #dcecff;
+  color: #1675e8;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.content { padding: 30px 35px; }
+
+.welcome {
+  background: linear-gradient(110deg, #e5f1ff, #f4f9ff);
+  border-radius: 17px;
+  padding: 30px;
+  min-height: 190px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  overflow: hidden;
+}
+
+.eyebrow {
+  color: #1675e8;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.welcome h1 {
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.3;
+  margin: 12px 0;
+  color: #15365e;
+}
+
+.welcome p { font-size: 12px; color: #718198; }
+
+.welcome-symbol {
+  width: 115px;
+  height: 115px;
+  border-radius: 28px;
+  display: grid;
+  place-items: center;
+  background: #1675e8;
+  color: white;
+  font-size: 30px;
+  font-weight: 800;
+  transform: rotate(9deg);
+  margin-right: 35px;
+}
+
+.balance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.balance-card {
+  border-radius: 15px;
+  padding: 23px;
+  min-height: 190px;
+}
+
+.balance-card.primary {
+  background: #1675e8;
+  color: white;
+}
+
+.balance-card.secondary {
+  background: white;
+  border: 1px solid #e9eff7;
+}
+
+.balance-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+}
+
+.balance-heading button {
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+.balance-card h1 { font-size: 29px; margin: 19px 0 5px; }
+.balance-note { font-size: 10px; opacity: .75; }
+
+.balance-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.balance-actions button {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  padding: 9px 12px;
+  border-radius: 7px;
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  font-size: 10px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 30px 0 16px;
+}
+
+.section-heading h2 { font-size: 16px; margin: 0 0 5px; }
+.section-heading p { font-size: 11px; color: #8b9bb0; margin: 0; }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.service-card {
+  background: white;
+  border: 1px solid #e9eff7;
+  border-radius: 13px;
+  padding: 17px;
+  text-align: left;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: #172b4d;
+}
+
+.service-card:hover {
+  border-color: #9bc7fa;
+  transform: translateY(-2px);
+}
+
+.service-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  background: #eaf3ff;
+  color: #1675e8;
+}
+
+.service-card strong { font-size: 12px; }
+.service-card small { color: #8b9bb0; font-size: 10px; line-height: 1.5; }
+.service-arrow { position: absolute; right: 15px; top: 15px; color: #1675e8; }
+
+.transaction-heading { margin-top: 32px; }
+.text-button { border: 0; background: none; color: #1675e8; font-size: 11px; }
+
+.empty-state {
+  background: white;
+  border: 1px solid #e9eff7;
+  border-radius: 13px;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 9px;
+  color: #9baabe;
+}
+
+.empty-state strong { color: #53657d; font-size: 12px; }
+.empty-state p { font-size: 11px; margin: 0; }
+
+.page-placeholder {
+  background: white;
+  border: 1px solid #e9eff7;
+  border-radius: 15px;
+  padding: 40px;
+  text-align: center;
+}
+
+.page-placeholder .service-icon { margin: auto; }
+.page-placeholder p { color: #8b9bb0; font-size: 12px; }
+
+.mobile-menu { display: none; }
+
+@media (max-width: 1000px) {
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    transform: translateX(-100%);
+    transition: transform .2s ease;
+  }
+
+  .sidebar.open { transform: translateX(0); }
+
+  .main { margin-left: 0; }
+  .header { padding: 15px; }
+  .content { padding: 18px 15px; }
+  .mobile-menu { display: grid; }
+  .welcome { padding: 22px; }
+  .welcome-symbol { width: 70px; height: 70px; font-size: 20px; margin: 0; }
+  .balance-grid { grid-template-columns: 1fr; }
+  .services-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 380px) {
+  .services-grid { grid-template-columns: 1fr; }
+}
+
+import React from "react";
+import ReactDOM from "react-dom/client";
+import App from "./App";
+
+ReactDOM.createRoot(
+  document.getElementById("root")
+).render(
+  <React.StrictMode>
+    <App />
+  </React.StrictMode>
+);

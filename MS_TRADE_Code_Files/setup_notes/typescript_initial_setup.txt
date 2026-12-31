@@ -1,0 +1,2 @@
+npm install express pg dotenv cors helmet
+npm install -D typescript tsx @types/node @types/express @types/pg @types/cors

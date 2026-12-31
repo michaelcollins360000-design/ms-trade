@@ -1,0 +1,3 @@
+import transactionRoutes from "./routes/transactions";
+
+app.use("/api/transactions", transactionRoutes);
